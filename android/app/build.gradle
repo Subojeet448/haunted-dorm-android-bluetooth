@@ -1,0 +1,13 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.hauntedbt.app'
+    compileSdk 34
+    defaultConfig { applicationId 'com.hauntedbt.app'; minSdk 24; targetSdk 34; versionCode 1; versionName '1.0' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets { main { assets.srcDirs = [layout.buildDirectory.dir('web').get().asFile] } }
+}
+tasks.register('copyWeb', Copy) {
+    from('../../public') { exclude 'assets/aistudio/**', 'sdk/game.orig.js' }
+    into layout.buildDirectory.dir('web/www')
+}
+preBuild.dependsOn 'copyWeb'
